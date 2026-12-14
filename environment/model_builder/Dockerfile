@@ -2,7 +2,11 @@
 FROM nvidia/cuda:12.2.0-devel-ubuntu22.04
 
 # Set the working directory
+<<<<<<< HEAD
 WORKDIR /instrument_classifier
+=======
+WORKDIR /home/modelBuilder/work
+>>>>>>> origin/develop
 
 # Install Miniconda
 RUN apt-get update && \
