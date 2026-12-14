@@ -1,5 +1,7 @@
 # Instruments-Classification
 
+Engineering thesis project, co-developed by [MaxenV](https://github.com/MaxenV) and [Shengan01](https://github.com/Shengan01): a Django web application that classifies nine instruments from audio with a two-branch CNN on mel-spectrogram and MFCC features. PostgreSQL is used by the preprocessing and training pipeline; the web application itself does not query it.
+
 # Requirements
 1. The project for optimal performance should be run on Linux.
 2. The project requires the installation of the docker environment and the NVIDIA Container Toolkit driver in a version compatible with the version of the graphics card driver installed on the system.
@@ -23,7 +25,7 @@ graph TD
     I["Mfcc (13, 128, 1)"] --> J["Conv2D (11, 126, 64)"]
     J --> K["Max Pooling (5, 63, 64)"]
     K --> L["Conv2D (3, 61, 128)"]
-    L --> M["Max Pooling (14, 14, 256)"]
+    L --> M["Max Pooling (1, 30, 128)"]
     M --> N["Flatten (3840)"]
 
     H --> O["Concatenate (54016)"]
@@ -38,6 +40,8 @@ graph TD
 
 
 # Model Tests
+
+> **The accuracy figures below are optimistic.** Each recording gets augmented copies (time stretch, pitch shift, noise), and the cross-validation splits individual samples, not recordings. Copies of the same recording can therefore appear in both training and test data. A split grouped by original recording is needed for a reliable estimate.
 ## Model training 
 ![image](https://github.com/user-attachments/assets/11cb1d1e-ffe4-4da6-a764-dda2b0d74918)
 ## Cross Validation
