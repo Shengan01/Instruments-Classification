@@ -7,3 +7,4 @@ processed_metadata.csv
 __pycache__
 models
 temp_audio_file.wav
+db.sqlite3

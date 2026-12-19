@@ -32,7 +32,7 @@ def upload(request):
         try:
             predictions = predict_class(audio_file, model)
             return JsonResponse({"predictions": predictions})
-        except Exception as e:
+        except Exception:
             return JsonResponse({"error": "Prediction failed"}, status=500)
     else:
         return JsonResponse({"error": "No file provided"}, status=400)
